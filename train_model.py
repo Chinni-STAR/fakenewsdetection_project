@@ -12,7 +12,7 @@ import pandas as pd
 import numpy as np
 from sklearn.model_selection import train_test_split
 from sklearn.feature_extraction.text import TfidfVectorizer
-from sklearn.linear_model import PassiveAggressiveClassifier
+from sklearn.linear_model import PassiveAggressiveClassifier, LogisticRegression
 from sklearn.metrics import accuracy_score, classification_report, confusion_matrix
 import requests
 from io import StringIO
@@ -157,12 +157,13 @@ class FakeNewsModelTrainer:
         X_train_tfidf = self.vectorizer.fit_transform(X_train)
         X_test_tfidf = self.vectorizer.transform(X_test)
         
-        # Train PassiveAggressiveClassifier
-        self.model = PassiveAggressiveClassifier(
-            C=0.5,
+        # Train LogisticRegression for binary classification with probability prediction
+        self.model = LogisticRegression(
+            C=1.0,
             max_iter=1000,
             random_state=42,
-            class_weight='balanced'
+            class_weight='balanced',
+            solver='liblinear'  # Good for small datasets
         )
         
         self.model.fit(X_train_tfidf, y_train)
