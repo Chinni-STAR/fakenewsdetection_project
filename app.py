@@ -93,16 +93,19 @@ def predict():
         fake_prob = probs[0] * 100
         real_prob = probs[1] * 100
         
-        # Calculate hybrid score combining ML output with linguistic signals
+        # Determine verdict: prioritize ML model prediction and sensationalism indicators
         if linguistic_analysis.get('is_absurd_false'):
             is_real = False
             confidence = 95.0
+        elif prediction == 0 or fake_prob > real_prob:
+            is_real = False
+            confidence = fake_prob
+        elif linguistic_analysis['sensationalism_score'] >= 40:
+            is_real = False
+            confidence = float(linguistic_analysis['sensationalism_score'])
         else:
-            sensationalism_penalty = (linguistic_analysis['sensationalism_score'] * 0.3)
-            adjusted_real_score = real_prob - sensationalism_penalty + (linguistic_analysis['credibility_score'] * 0.2)
-            adjusted_real_score = min(99.0, max(1.0, adjusted_real_score))
-            is_real = adjusted_real_score >= 50.0
-            confidence = adjusted_real_score if is_real else (100.0 - adjusted_real_score)
+            is_real = True
+            confidence = real_prob
 
         result = {
             'is_real': is_real,

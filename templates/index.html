@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-bs-theme="dark">
+<html lang="en" data-bs-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -24,6 +24,7 @@
     <!-- Ambient background glow effects -->
     <div class="ambient-glow glow-1"></div>
     <div class="ambient-glow glow-2"></div>
+    <div class="ambient-glow glow-3"></div>
 
     <div class="container py-4">
         <!-- Navigation / Header -->
@@ -34,10 +35,10 @@
             </div>
             
             <h1 class="display-3 fw-extrabold main-title mb-2">
-                <i class="fas fa-shield-halved text-accent me-2"></i>Fake News Detector
+                <i class="fas fa-shield-halved text-primary me-2"></i>Fake News Detector
             </h1>
-            <p class="lead subtitle text-muted max-w-700 mx-auto">
-                Instantly analyze news articles, headlines, and social posts using calibrated machine learning & linguistic NLP algorithms.
+            <p class="lead subtitle text-secondary max-w-700 mx-auto fw-medium">
+                Instantly analyze news articles, headlines, and social claims using calibrated machine learning & NLP algorithms.
             </p>
         </header>
 
@@ -47,7 +48,7 @@
                 <div class="row justify-content-center mb-4">
                     <div class="col-lg-9">
                         {% for category, message in messages %}
-                            <div class="alert alert-{{ category }} alert-dismissible fade show glass-alert" role="alert">
+                            <div class="alert alert-{{ category }} alert-dismissible fade show glass-alert shadow-sm" role="alert">
                                 <i class="fas fa-exclamation-circle me-2"></i> {{ message }}
                                 <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                             </div>
@@ -62,14 +63,14 @@
             <div class="col-lg-9">
                 
                 <!-- Input Glass Card -->
-                <div class="glass-card main-input-card p-4 p-md-5 mb-5 shadow-2xl">
+                <div class="glass-card main-input-card p-4 p-md-5 mb-5 shadow-lg">
                     
                     <!-- Presets Header -->
                     <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
-                        <label class="form-label font-outfit fw-semibold fs-5 mb-0">
+                        <label class="form-label font-outfit fw-bold fs-5 text-dark mb-0">
                             <i class="fas fa-feather-pointed me-2 text-primary"></i>Enter Headline or Article Text
                         </label>
-                        <div class="preset-label small text-muted">
+                        <div class="preset-label small text-secondary fw-semibold">
                             <i class="fas fa-wand-magic-sparkles me-1 text-warning"></i> Try Sample Presets:
                         </div>
                     </div>
@@ -111,9 +112,9 @@
                         </div>
 
                         <!-- Info bar under textarea -->
-                        <div class="d-flex justify-content-between align-items-center mb-4 text-muted small px-1">
+                        <div class="d-flex justify-content-between align-items-center mb-4 text-secondary small px-1 fw-medium">
                             <span id="charCounter"><i class="fas fa-align-left me-1"></i> 0 words / 0 characters</span>
-                            <span><i class="fas fa-shield-cat me-1 text-info"></i> NLP + ML Hybrid Analysis</span>
+                            <span><i class="fas fa-shield-cat me-1 text-primary"></i> NLP + ML Hybrid Analysis</span>
                         </div>
                         
                         <!-- Submit Button -->
@@ -129,7 +130,7 @@
 
                 <!-- Analysis Results Section -->
                 {% if result %}
-                <div class="glass-card result-card p-4 p-md-5 mb-5 result-border-{{ result.class }}" id="resultSection">
+                <div class="glass-card result-card p-4 p-md-5 mb-5 result-border-{{ result.class }} shadow-lg" id="resultSection">
                     
                     <div class="text-center mb-4">
                         <!-- Result Status Badge -->
@@ -146,26 +147,26 @@
                                 </div>
                             {% endif %}
                         </div>
-                        <h3 class="fw-bold text-light mb-1">{{ result.label }}</h3>
-                        <p class="text-muted small">Confidence score based on machine learning probability & NLP signal indicators</p>
+                        <h3 class="fw-bold text-dark mb-1">{{ result.label }}</h3>
+                        <p class="text-secondary small fw-medium">Confidence score based on machine learning probability & NLP signal indicators</p>
                     </div>
 
                     <!-- Metrics Grid -->
                     <div class="row g-4 mb-4">
                         <!-- Gauge Card -->
                         <div class="col-md-6">
-                            <div class="metric-card p-4 rounded-4 text-center h-100">
-                                <h6 class="text-uppercase tracking-wider text-muted font-outfit fw-bold mb-3">Credibility Confidence</h6>
+                            <div class="metric-card p-4 rounded-4 text-center h-100 shadow-sm">
+                                <h6 class="text-uppercase tracking-wider text-secondary font-outfit fw-bold mb-3">Credibility Confidence</h6>
                                 <div class="gauge-wrapper mx-auto mb-2 position-relative" style="width: 140px; height: 140px;">
                                     <svg viewBox="0 0 36 36" class="circular-chart {{ 'green' if result.is_real else 'red' }}">
                                         <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
                                         <path class="circle" stroke-dasharray="{{ result.confidence }}, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
                                     </svg>
                                     <div class="gauge-center position-absolute top-50 start-50 translate-middle">
-                                        <span class="fs-3 fw-bold font-outfit">{{ result.confidence }}%</span>
+                                        <span class="fs-3 fw-bold font-outfit text-dark">{{ result.confidence }}%</span>
                                     </div>
                                 </div>
-                                <span class="badge bg-{{ result.class }}-subtle text-{{ result.class }} px-3 py-1 rounded-pill fw-semibold">
+                                <span class="badge bg-{{ result.class }}-subtle text-{{ result.class }} px-3 py-1 rounded-pill fw-bold">
                                     {{ 'High Authenticity' if result.confidence >= 75 else 'Moderate Certainty' if result.confidence >= 55 else 'Low Certainty' }}
                                 </span>
                             </div>
@@ -173,13 +174,13 @@
 
                         <!-- Breakdown Meters -->
                         <div class="col-md-6">
-                            <div class="metric-card p-4 rounded-4 h-100 d-flex flex-column justify-content-center">
-                                <h6 class="text-uppercase tracking-wider text-muted font-outfit fw-bold mb-3">Linguistic Breakdown</h6>
+                            <div class="metric-card p-4 rounded-4 h-100 d-flex flex-column justify-content-center shadow-sm">
+                                <h6 class="text-uppercase tracking-wider text-secondary font-outfit fw-bold mb-3">Linguistic Breakdown</h6>
                                 
                                 <!-- Credibility Meter -->
                                 <div class="mb-3">
                                     <div class="d-flex justify-content-between small mb-1">
-                                        <span class="text-light"><i class="fas fa-landmark me-1 text-success"></i> Credibility Index</span>
+                                        <span class="text-dark fw-semibold"><i class="fas fa-landmark me-1 text-success"></i> Credibility Index</span>
                                         <span class="fw-bold text-success">{{ result.credibility_score }}%</span>
                                     </div>
                                     <div class="progress custom-progress" style="height: 10px;">
@@ -190,7 +191,7 @@
                                 <!-- Sensationalism Meter -->
                                 <div class="mb-3">
                                     <div class="d-flex justify-content-between small mb-1">
-                                        <span class="text-light"><i class="fas fa-fire me-1 text-warning"></i> Sensationalism Level</span>
+                                        <span class="text-dark fw-semibold"><i class="fas fa-fire me-1 text-warning"></i> Sensationalism Level</span>
                                         <span class="fw-bold text-warning">{{ result.sensationalism_score }}%</span>
                                     </div>
                                     <div class="progress custom-progress" style="height: 10px;">
@@ -199,24 +200,24 @@
                                 </div>
 
                                 <!-- Quick Stats -->
-                                <div class="d-flex justify-content-around text-muted small pt-2 border-top border-secondary-subtle">
-                                    <span><i class="fas fa-file-lines me-1"></i> {{ result.word_count }} words</span>
-                                    <span><i class="fas fa-font me-1"></i> {{ result.caps_ratio }}% ALL-CAPS</span>
+                                <div class="d-flex justify-content-around text-secondary small pt-2 border-top border-light-subtle fw-medium">
+                                    <span><i class="fas fa-file-lines me-1 text-primary"></i> {{ result.word_count }} words</span>
+                                    <span><i class="fas fa-font me-1 text-purple"></i> {{ result.caps_ratio }}% ALL-CAPS</span>
                                 </div>
                             </div>
                         </div>
                     </div>
 
                     <!-- Detected Signal Chips -->
-                    <div class="signals-section mb-4 p-4 rounded-4 bg-dark-subtle">
-                        <h6 class="font-outfit fw-bold text-uppercase text-muted tracking-wider mb-3">
-                            <i class="fas fa-magnifying-glass-chart text-info me-2"></i>Detected Key Signals & Patterns
+                    <div class="signals-section mb-4 p-4 rounded-4 bg-light-subtle border">
+                        <h6 class="font-outfit fw-bold text-uppercase text-secondary tracking-wider mb-3">
+                            <i class="fas fa-magnifying-glass-chart text-primary me-2"></i>Detected Key Signals & Patterns
                         </h6>
                         <ul class="list-unstyled mb-0">
                             {% for signal in result.signals %}
                                 <li class="d-flex align-items-center gap-2 mb-2">
                                     <i class="fas fa-check-double text-primary fs-6"></i>
-                                    <span class="text-light">{{ signal }}</span>
+                                    <span class="text-dark fw-medium">{{ signal }}</span>
                                 </li>
                             {% endfor %}
                         </ul>
@@ -224,10 +225,10 @@
 
                     <!-- Footer Action Buttons -->
                     <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 pt-2">
-                        <small class="text-muted">
+                        <small class="text-secondary fw-medium">
                             <i class="fas fa-triangle-exclamation me-1 text-warning"></i> Machine learning outputs are probabilistic. Cross-verify critical news with primary sources.
                         </small>
-                        <button type="button" class="btn btn-outline-light btn-sm rounded-pill" onclick="copyResult()">
+                        <button type="button" class="btn btn-outline-primary btn-sm rounded-pill font-outfit fw-semibold px-3" onclick="copyResult()">
                             <i class="fas fa-copy me-1"></i> Copy Analysis
                         </button>
                     </div>
@@ -237,30 +238,30 @@
                 <!-- Features / How it works -->
                 <div class="row g-4 mt-2">
                     <div class="col-md-4">
-                        <div class="glass-card feature-card p-4 text-center h-100">
+                        <div class="glass-card feature-card p-4 text-center h-100 shadow-sm">
                             <div class="feature-icon mb-3">
                                 <i class="fas fa-spell-check text-primary fs-2"></i>
                             </div>
-                            <h5 class="font-outfit fw-bold text-light">1. NLP Processing</h5>
-                            <p class="text-muted small mb-0">Normalizes text, strips noise, extracts unigram/bigram n-grams, and calculates stop-word frequencies.</p>
+                            <h5 class="font-outfit fw-bold text-dark">1. NLP Processing</h5>
+                            <p class="text-secondary small mb-0 fw-medium">Normalizes text, strips noise, extracts unigram/bigram n-grams, and calculates stop-word frequencies.</p>
                         </div>
                     </div>
                     <div class="col-md-4">
-                        <div class="glass-card feature-card p-4 text-center h-100">
+                        <div class="glass-card feature-card p-4 text-center h-100 shadow-sm">
                             <div class="feature-icon mb-3">
                                 <i class="fas fa-network-wired text-info fs-2"></i>
                             </div>
-                            <h5 class="font-outfit fw-bold text-light">2. TF-IDF Vectors</h5>
-                            <p class="text-muted small mb-0">Converts textual claims into high-dimensional numerical term matrices for pattern detection.</p>
+                            <h5 class="font-outfit fw-bold text-dark">2. TF-IDF Vectors</h5>
+                            <p class="text-secondary small mb-0 fw-medium">Converts textual claims into high-dimensional numerical term matrices for pattern detection.</p>
                         </div>
                     </div>
                     <div class="col-md-4">
-                        <div class="glass-card feature-card p-4 text-center h-100">
+                        <div class="glass-card feature-card p-4 text-center h-100 shadow-sm">
                             <div class="feature-icon mb-3">
                                 <i class="fas fa-brain text-accent fs-2"></i>
                             </div>
-                            <h5 class="font-outfit fw-bold text-light">3. Calibrated ML</h5>
-                            <p class="text-muted small mb-0">Evaluates statistical probabilities using balanced Logistic Regression & linguistic heuristic markers.</p>
+                            <h5 class="font-outfit fw-bold text-dark">3. Calibrated ML</h5>
+                            <p class="text-secondary small mb-0 fw-medium">Evaluates statistical probabilities using balanced Logistic Regression & linguistic heuristic markers.</p>
                         </div>
                     </div>
                 </div>
@@ -269,7 +270,7 @@
         </div>
 
         <!-- Footer -->
-        <footer class="text-center py-4 mt-5 text-muted small border-top border-secondary-subtle">
+        <footer class="text-center py-4 mt-5 text-secondary small border-top border-light-subtle font-inter fw-medium">
             <p class="mb-1">TruthGuard AI &bull; Fake News Detection System &bull; Pair Programmed with Antigravity AI</p>
         </footer>
     </div>
