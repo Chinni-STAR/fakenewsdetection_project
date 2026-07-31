@@ -1,411 +1,283 @@
-/* Custom styles for Fake News Detection App */
+/* 
+  TruthGuard AI - Modern Glassmorphic Dark Design System
+*/
 
 :root {
-    --gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    --gradient-success: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
-    --gradient-danger: linear-gradient(135deg, #ff6b6b 0%, #ee5a52 100%);
-    --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.1);
-    --shadow-hover: 0 15px 40px rgba(0, 0, 0, 0.15);
+    --bg-main: #0b0f19;
+    --bg-card: rgba(18, 26, 45, 0.65);
+    --bg-card-hover: rgba(25, 36, 62, 0.75);
+    --border-glass: rgba(255, 255, 255, 0.12);
+    --border-glass-glow: rgba(99, 102, 241, 0.4);
+    
+    --primary-glow: #6366f1;
+    --accent-glow: #8b5cf6;
+    --success-glow: #10b981;
+    --danger-glow: #ef4444;
+    --warning-glow: #f59e0b;
+    --info-glow: #3b82f6;
+
+    --font-outfit: 'Outfit', -apple-system, sans-serif;
+    --font-inter: 'Inter', -apple-system, sans-serif;
 }
 
-/* Body and general styling */
+/* Global Reset & Base */
 body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    line-height: 1.6;
-    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    font-family: var(--font-inter);
+    background-color: var(--bg-main);
+    color: #e2e8f0;
     min-height: 100vh;
-    padding: 20px 0;
+    position: relative;
+    overflow-x: hidden;
 }
 
-/* Container spacing */
-.container {
-    max-width: 1200px;
+.font-outfit { font-family: var(--font-outfit); }
+.font-inter { font-family: var(--font-inter); }
+
+/* Ambient background particle glows */
+.ambient-glow {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(140px);
+    opacity: 0.35;
+    pointer-events: none;
+    z-index: 0;
 }
 
-/* Header styling */
-header {
-    margin-bottom: 2rem;
+.glow-1 {
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, var(--primary-glow), transparent 70%);
+    top: -100px;
+    left: -100px;
 }
 
-header .display-1 {
-    font-size: 4rem;
-    margin-bottom: 1rem;
-    text-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+.glow-2 {
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, var(--accent-glow), transparent 70%);
+    bottom: -150px;
+    right: -150px;
 }
 
-header .display-4 {
-    color: var(--bs-light);
-    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+/* Header & Typography */
+.badge-pill {
+    background: rgba(99, 102, 241, 0.15);
+    border: 1px solid rgba(99, 102, 241, 0.3);
+    color: #818cf8;
 }
 
-header .lead {
-    color: var(--bs-light);
-    opacity: 0.9;
-    font-size: 1.2rem;
+.pulse-dot {
+    width: 8px;
+    height: 8px;
+    background-color: var(--success-glow);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--success-glow);
+    animation: pulse 2s infinite;
 }
 
-/* Card styling */
-.card {
-    border: none;
-    border-radius: 20px;
-    box-shadow: var(--shadow-soft);
+@keyframes pulse {
+    0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+    70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+    100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+.main-title {
+    font-family: var(--font-outfit);
+    background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 50%, #818cf8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: -0.02em;
+}
+
+.text-accent {
+    color: #818cf8 !important;
+}
+
+.max-w-700 { max-width: 700px; }
+
+/* Glassmorphism Cards */
+.glass-card {
+    background: var(--bg-card);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--border-glass);
+    border-radius: 24px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    z-index: 1;
+}
+
+.glass-card:hover {
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Preset Buttons */
+.btn-outline-preset {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #94a3b8;
+    border-radius: 12px;
+    padding: 6px 14px;
+    font-size: 0.85rem;
+    transition: all 0.2s ease;
+}
+
+.btn-outline-preset:hover {
+    background: rgba(99, 102, 241, 0.2);
+    border-color: rgba(99, 102, 241, 0.5);
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+/* Glass Textarea Input */
+.glass-input {
+    background: rgba(10, 15, 25, 0.6) !important;
+    border: 1.5px solid rgba(255, 255, 255, 0.12) !important;
+    border-radius: 16px !important;
+    color: #f8fafc !important;
+    font-size: 1.05rem;
+    padding: 1.25rem;
     transition: all 0.3s ease;
-    backdrop-filter: blur(10px);
-    background: rgba(255, 255, 255, 0.1);
 }
 
-.card:hover {
-    box-shadow: var(--shadow-hover);
-    transform: translateY(-5px);
+.glass-input:focus {
+    background: rgba(10, 15, 25, 0.85) !important;
+    border-color: var(--primary-glow) !important;
+    box-shadow: 0 0 25px rgba(99, 102, 241, 0.25) !important;
+    outline: none;
 }
 
-.card-header {
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 20px 20px 0 0 !important;
-    background: rgba(255, 255, 255, 0.05);
-    padding: 1.5rem;
+.glass-input::placeholder {
+    color: #64748b;
 }
 
-.card-body {
-    padding: 2rem;
-}
-
-/* Form styling */
-.form-control {
-    border-radius: 15px;
-    border: 2px solid rgba(255, 255, 255, 0.1);
-    background: rgba(255, 255, 255, 0.05);
-    padding: 1rem;
-    font-size: 1rem;
-    transition: all 0.3s ease;
-    resize: vertical;
-    min-height: 120px;
-}
-
-.form-control:focus {
-    border-color: var(--bs-primary);
-    background: rgba(255, 255, 255, 0.1);
-    box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
-}
-
-.form-label {
-    color: var(--bs-light);
-    margin-bottom: 0.8rem;
-    font-size: 1.1rem;
-}
-
-/* Button styling */
-.btn-primary {
-    background: var(--gradient-primary);
+/* Action Icon Buttons */
+.btn-icon {
+    background: rgba(255, 255, 255, 0.08);
     border: none;
-    border-radius: 15px;
-    padding: 1rem 2rem;
-    font-size: 1.1rem;
-    font-weight: 600;
+    color: #94a3b8;
+    border-radius: 8px;
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+}
+
+.btn-icon:hover {
+    background: rgba(239, 68, 68, 0.2);
+    color: #ef4444;
+}
+
+/* Glow Submit Button */
+.btn-glow-primary {
+    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    border: none;
+    border-radius: 16px;
+    color: #ffffff;
+    box-shadow: 0 10px 30px rgba(79, 70, 229, 0.4);
     transition: all 0.3s ease;
     position: relative;
     overflow: hidden;
 }
 
-.btn-primary:hover {
+.btn-glow-primary:hover {
     transform: translateY(-2px);
-    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+    box-shadow: 0 15px 40px rgba(124, 58, 237, 0.6);
+    color: #ffffff;
 }
 
-.btn-primary:disabled {
-    background: rgba(108, 117, 125, 0.6);
+.btn-glow-primary:disabled {
+    opacity: 0.7;
     transform: none;
-    box-shadow: none;
 }
 
-/* Result card styling */
-.result-card {
-    animation: slideInUp 0.5s ease-out;
-    border: 3px solid transparent;
-    background: rgba(255, 255, 255, 0.05);
-    backdrop-filter: blur(15px);
+/* Result Card Formatting */
+.result-border-success {
+    border: 2px solid rgba(16, 185, 129, 0.5) !important;
+    box-shadow: 0 20px 60px rgba(16, 185, 129, 0.15) !important;
 }
 
-.result-card .card-body {
-    padding: 3rem 2rem;
+.result-border-danger {
+    border: 2px solid rgba(239, 68, 68, 0.5) !important;
+    box-shadow: 0 20px 60px rgba(239, 68, 68, 0.15) !important;
 }
 
-/* Result styling for Real News */
-.result-card:has(.text-success) {
-    border-color: var(--bs-success);
-    background: linear-gradient(135deg, 
-        rgba(25, 135, 84, 0.1) 0%, 
-        rgba(56, 239, 125, 0.05) 100%);
+.real-badge {
+    background: rgba(16, 185, 129, 0.15);
+    border: 1px solid rgba(16, 185, 129, 0.4);
+    color: #34d399;
 }
 
-/* Result styling for Fake News */
-.result-card:has(.text-danger) {
-    border-color: var(--bs-danger);
-    background: linear-gradient(135deg, 
-        rgba(220, 53, 69, 0.1) 0%, 
-        rgba(238, 90, 82, 0.05) 100%);
+.fake-badge {
+    background: rgba(239, 68, 68, 0.15);
+    border: 1px solid rgba(239, 68, 68, 0.4);
+    color: #f87171;
 }
 
-.result-icon {
-    margin-bottom: 1.5rem;
+/* Metric Cards */
+.metric-card {
+    background: rgba(15, 23, 42, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-.result-label {
-    font-size: 2.5rem;
-    font-weight: 700;
-    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-    margin-bottom: 2rem;
+/* Circular SVG Gauge */
+.circular-chart {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
 }
 
-/* Confidence score styling */
-.confidence-score {
-    margin: 2rem 0;
+.circle-bg {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.08);
+    stroke-width: 3.8;
 }
 
-.confidence-score p {
-    font-size: 1.1rem;
-    font-weight: 600;
-    color: var(--bs-light);
+.circle {
+    fill: none;
+    stroke-width: 3.8;
+    stroke-linecap: round;
+    transition: stroke-dasharray 1s ease-in-out;
 }
 
-.progress {
-    border-radius: 10px;
-    background: rgba(255, 255, 255, 0.1);
-    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+.circular-chart.green .circle { stroke: #10b981; }
+.circular-chart.red .circle { stroke: #ef4444; }
+
+/* Custom Progress Bars */
+.custom-progress {
+    background-color: rgba(255, 255, 255, 0.08);
+    border-radius: 999px;
+    overflow: hidden;
 }
 
-.progress-bar {
-    border-radius: 10px;
-    font-weight: 600;
-    transition: width 1s ease-in-out;
-}
-
-/* Analysis details */
-.analysis-details {
-    margin: 2rem 0;
-    padding: 1.5rem;
-    background: rgba(255, 255, 255, 0.05);
-    border-radius: 15px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.detail-item {
-    display: flex;
-    align-items: center;
-    margin-bottom: 0.5rem;
-    font-size: 1rem;
-}
-
-.detail-item:last-child {
-    margin-bottom: 0;
-}
-
-/* Alert styling */
-.alert {
-    border-radius: 15px;
-    border: none;
-    padding: 1rem 1.5rem;
-    backdrop-filter: blur(10px);
-}
-
-.alert-info {
-    background: rgba(13, 202, 240, 0.1);
-    color: var(--bs-info);
-    border: 1px solid rgba(13, 202, 240, 0.2);
-}
-
-.alert-warning {
-    background: rgba(255, 193, 7, 0.1);
-    color: var(--bs-warning);
-    border: 1px solid rgba(255, 193, 7, 0.2);
-}
-
-.alert-danger {
-    background: rgba(220, 53, 69, 0.1);
-    color: var(--bs-danger);
-    border: 1px solid rgba(220, 53, 69, 0.2);
-}
-
-.alert-success {
-    background: rgba(25, 135, 84, 0.1);
-    color: var(--bs-success);
-    border: 1px solid rgba(25, 135, 84, 0.2);
-}
-
-/* How it works section */
-.card:has(.fa-cogs) {
-    background: rgba(255, 255, 255, 0.05);
-}
-
-.card:has(.fa-cogs) .card-body .col-md-4 {
-    padding: 1.5rem;
-}
-
-.card:has(.fa-cogs) .fs-2 {
-    margin-bottom: 1rem !important;
+/* Feature Cards */
+.feature-card {
     transition: all 0.3s ease;
 }
 
-.card:has(.fa-cogs) .col-md-4:hover .fs-2 {
-    transform: scale(1.1);
-    color: var(--bs-primary) !important;
+.feature-card:hover {
+    transform: translateY(-6px);
+    background: var(--bg-card-hover);
 }
 
-/* Footer styling */
-footer {
-    margin-top: 4rem;
-    padding: 2rem 0;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
+.feature-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
 }
 
-footer .text-muted {
-    color: rgba(255, 255, 255, 0.7) !important;
-}
-
-/* Animations */
-@keyframes slideInUp {
-    from {
-        opacity: 0;
-        transform: translateY(30px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-@keyframes pulse {
-    0% {
-        transform: scale(1);
-    }
-    50% {
-        transform: scale(1.05);
-    }
-    100% {
-        transform: scale(1);
-    }
-}
-
-/* Loading animation */
-.spinner-border-sm {
-    width: 1rem;
-    height: 1rem;
-}
-
-/* Responsive design */
-@media (max-width: 768px) {
-    .container {
-        padding: 0 15px;
-    }
-    
-    header .display-1 {
-        font-size: 3rem;
-    }
-    
-    header .display-4 {
-        font-size: 2rem;
-    }
-    
-    .card-body {
-        padding: 1.5rem;
-    }
-    
-    .result-card .card-body {
-        padding: 2rem 1.5rem;
-    }
-    
-    .result-label {
-        font-size: 2rem;
-    }
-    
-    .btn-primary {
-        padding: 0.8rem 1.5rem;
-        font-size: 1rem;
-    }
-}
-
-@media (max-width: 576px) {
-    body {
-        padding: 10px 0;
-    }
-    
-    header {
-        padding: 2rem 0;
-    }
-    
-    header .display-1 {
-        font-size: 2.5rem;
-    }
-    
-    header .display-4 {
-        font-size: 1.5rem;
-    }
-    
-    .card {
-        border-radius: 15px;
-    }
-    
-    .card-header, .card-body {
-        padding: 1rem;
-    }
-    
-    .form-control {
-        border-radius: 10px;
-        padding: 0.8rem;
-    }
-    
-    .btn-primary {
-        border-radius: 10px;
-        padding: 0.7rem 1rem;
-    }
-    
-    .analysis-details .row {
-        flex-direction: column;
-    }
-    
-    .analysis-details .col-md-6 {
-        margin-bottom: 1rem;
-    }
-}
-
-/* Print styles */
-@media print {
-    body {
-        background: white !important;
-        color: black !important;
-    }
-    
-    .card {
-        box-shadow: none !important;
-        border: 1px solid #dee2e6 !important;
-        background: white !important;
-    }
-    
-    .btn, .alert {
-        display: none !important;
-    }
-}
-
-/* High contrast mode support */
-@media (prefers-contrast: high) {
-    .card {
-        border: 2px solid var(--bs-light);
-    }
-    
-    .form-control {
-        border: 2px solid var(--bs-light);
-    }
-    
-    .btn-primary {
-        border: 2px solid var(--bs-primary);
-    }
-}
-
-/* Reduced motion support */
-@media (prefers-reduced-motion: reduce) {
-    * {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-    }
+/* Flash glass alert */
+.glass-alert {
+    background: rgba(245, 158, 11, 0.15);
+    border: 1px solid rgba(245, 158, 11, 0.3);
+    color: #fbbf24;
+    border-radius: 16px;
 }

@@ -3,40 +3,52 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fake News Detection - AI-Powered News Verification</title>
+    <title>TruthGuard AI - Advanced Fake News Detection System</title>
     
-    <!-- Bootstrap CSS with dark theme -->
-    <link href="https://cdn.replit.com/agent/bootstrap-agent-dark-theme.min.css" rel="stylesheet">
+    <!-- Google Fonts: Outfit & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     
-    <!-- Font Awesome for icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     
     <!-- Custom CSS -->
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-    <div class="container">
-        <!-- Header -->
-        <header class="text-center py-5">
-            <div class="mb-4">
-                <i class="fas fa-newspaper display-1 text-primary"></i>
+
+    <!-- Ambient background glow effects -->
+    <div class="ambient-glow glow-1"></div>
+    <div class="ambient-glow glow-2"></div>
+
+    <div class="container py-4">
+        <!-- Navigation / Header -->
+        <header class="text-center py-4 mb-3 position-relative">
+            <div class="badge-pill mb-3 d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill">
+                <span class="pulse-dot"></span>
+                <span class="small fw-semibold text-uppercase tracking-wider">AI Truth Verification Engine v2.0</span>
             </div>
-            <h1 class="display-4 fw-bold mb-3">Fake News Detection</h1>
-            <p class="lead mb-4">AI-powered tool to verify news authenticity using machine learning</p>
-            <div class="text-muted">
-                <small><i class="fas fa-robot me-2"></i>Powered by PassiveAggressiveClassifier & TF-IDF</small>
-            </div>
+            
+            <h1 class="display-3 fw-extrabold main-title mb-2">
+                <i class="fas fa-shield-halved text-accent me-2"></i>Fake News Detector
+            </h1>
+            <p class="lead subtitle text-muted max-w-700 mx-auto">
+                Instantly analyze news articles, headlines, and social posts using calibrated machine learning & linguistic NLP algorithms.
+            </p>
         </header>
 
         <!-- Flash Messages -->
         {% with messages = get_flashed_messages(with_categories=true) %}
             {% if messages %}
                 <div class="row justify-content-center mb-4">
-                    <div class="col-lg-8">
+                    <div class="col-lg-9">
                         {% for category, message in messages %}
-                            <div class="alert alert-{{ 'danger' if category == 'error' else category }} alert-dismissible fade show" role="alert">
-                                <i class="fas fa-{{ 'exclamation-triangle' if category == 'warning' else 'info-circle' if category == 'info' else 'check-circle' if category == 'success' else 'times-circle' }} me-2"></i>
-                                {{ message }}
+                            <div class="alert alert-{{ category }} alert-dismissible fade show glass-alert" role="alert">
+                                <i class="fas fa-exclamation-circle me-2"></i> {{ message }}
                                 <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                             </div>
                         {% endfor %}
@@ -45,234 +57,296 @@
             {% endif %}
         {% endwith %}
 
-        <!-- Main Content -->
+        <!-- Main Form & Analysis Card -->
         <div class="row justify-content-center">
-            <div class="col-lg-8">
-                <!-- Input Form -->
-                <div class="card shadow-lg mb-4">
-                    <div class="card-header">
-                        <h3 class="card-title mb-0">
-                            <i class="fas fa-search me-2"></i>News Analysis
-                        </h3>
+            <div class="col-lg-9">
+                
+                <!-- Input Glass Card -->
+                <div class="glass-card main-input-card p-4 p-md-5 mb-5 shadow-2xl">
+                    
+                    <!-- Presets Header -->
+                    <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+                        <label class="form-label font-outfit fw-semibold fs-5 mb-0">
+                            <i class="fas fa-feather-pointed me-2 text-primary"></i>Enter Headline or Article Text
+                        </label>
+                        <div class="preset-label small text-muted">
+                            <i class="fas fa-wand-magic-sparkles me-1 text-warning"></i> Try Sample Presets:
+                        </div>
                     </div>
-                    <div class="card-body">
-                        <form method="POST" action="{{ url_for('predict') }}" id="newsForm">
-                            <div class="mb-3">
-                                <label for="news_text" class="form-label fw-semibold">
-                                    Enter news headline or article text:
-                                </label>
-                                <textarea 
-                                    class="form-control" 
-                                    id="news_text" 
-                                    name="news_text" 
-                                    rows="6" 
-                                    placeholder="Paste your news article or headline here to check if it's real or fake..."
-                                    required
-                                    maxlength="10000">{{ input_text if input_text else '' }}</textarea>
-                                <div class="form-text">
-                                    <small class="text-muted">
-                                        <i class="fas fa-info-circle me-1"></i>
-                                        Enter at least 10 characters. Maximum 10,000 characters allowed.
-                                    </small>
-                                </div>
-                            </div>
+
+                    <!-- Preset Sample Buttons -->
+                    <div class="preset-buttons d-flex flex-wrap gap-2 mb-3">
+                        <button type="button" class="btn btn-sm btn-outline-preset" onclick="loadPreset('nasa')">
+                            🛰️ NASA Exoplanet Study
+                        </button>
+                        <button type="button" class="btn btn-sm btn-outline-preset" onclick="loadPreset('herb')">
+                            🌿 Miracle Cure Clickbait
+                        </button>
+                        <button type="button" class="btn btn-sm btn-outline-preset" onclick="loadPreset('fed')">
+                            🏛️ Federal Reserve Policy
+                        </button>
+                        <button type="button" class="btn btn-sm btn-outline-preset" onclick="loadPreset('aliens')">
+                            🛸 Alien Invasion Fake
+                        </button>
+                    </div>
+
+                    <!-- Input Form -->
+                    <form method="POST" action="{{ url_for('predict') }}" id="newsForm">
+                        <div class="position-relative mb-3">
+                            <textarea 
+                                class="form-control glass-input font-inter" 
+                                id="news_text" 
+                                name="news_text" 
+                                rows="6" 
+                                placeholder="Paste any news article, claim, or headline here to verify its authenticity..."
+                                required
+                                maxlength="10000">{{ input_text if input_text else '' }}</textarea>
                             
-                            <div class="d-grid">
-                                <button type="submit" class="btn btn-primary btn-lg" id="analyzeBtn">
-                                    <i class="fas fa-brain me-2"></i>
-                                    <span class="btn-text">Analyze News</span>
-                                    <span class="spinner-border spinner-border-sm ms-2 d-none" role="status" aria-hidden="true"></span>
+                            <!-- Input Action Floating Bar -->
+                            <div class="input-actions position-absolute bottom-0 end-0 p-3 d-flex align-items-center gap-2">
+                                <button type="button" class="btn btn-icon btn-sm" id="clearBtn" title="Clear text" onclick="clearText()">
+                                    <i class="fas fa-trash-alt"></i>
                                 </button>
                             </div>
-                        </form>
-                    </div>
+                        </div>
+
+                        <!-- Info bar under textarea -->
+                        <div class="d-flex justify-content-between align-items-center mb-4 text-muted small px-1">
+                            <span id="charCounter"><i class="fas fa-align-left me-1"></i> 0 words / 0 characters</span>
+                            <span><i class="fas fa-shield-cat me-1 text-info"></i> NLP + ML Hybrid Analysis</span>
+                        </div>
+                        
+                        <!-- Submit Button -->
+                        <button type="submit" class="btn btn-glow-primary btn-lg w-100 py-3" id="analyzeBtn">
+                            <span class="btn-content d-flex align-items-center justify-content-center gap-2">
+                                <i class="fas fa-microchip fs-5"></i>
+                                <span class="fw-bold font-outfit fs-5">Analyze Authenticity Now</span>
+                            </span>
+                            <span class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true"></span>
+                        </button>
+                    </form>
                 </div>
 
-                <!-- Results -->
+                <!-- Analysis Results Section -->
                 {% if result %}
-                <div class="card shadow-lg result-card">
-                    <div class="card-body text-center">
-                        <div class="mb-4">
-                            <div class="result-icon mb-3">
-                                {% if result.is_real %}
-                                    <i class="fas fa-check-circle text-success display-3"></i>
-                                {% else %}
-                                    <i class="fas fa-times-circle text-danger display-3"></i>
-                                {% endif %}
-                            </div>
-                            
-                            <h2 class="result-label fw-bold mb-3 text-{{ result.class }}">
-                                {{ result.label }}
-                            </h2>
-                            
-                            <div class="confidence-score mb-4">
-                                <p class="mb-2 text-muted">Confidence Score</p>
-                                <div class="progress mb-2" style="height: 20px;">
-                                    <div class="progress-bar bg-{{ result.class }}" 
-                                         role="progressbar" 
-                                         style="width: {{ result.confidence }}%"
-                                         aria-valuenow="{{ result.confidence }}" 
-                                         aria-valuemin="0" 
-                                         aria-valuemax="100">
-                                        <span class="fw-semibold">{{ "%.1f"|format(result.confidence) }}%</span>
+                <div class="glass-card result-card p-4 p-md-5 mb-5 result-border-{{ result.class }}" id="resultSection">
+                    
+                    <div class="text-center mb-4">
+                        <!-- Result Status Badge -->
+                        <div class="result-badge-container mb-3">
+                            {% if result.is_real %}
+                                <div class="badge-result real-badge d-inline-flex align-items-center gap-2 px-4 py-2 rounded-pill">
+                                    <i class="fas fa-circle-check fs-4 text-success"></i>
+                                    <span class="fw-bold font-outfit fs-4">Authentic News</span>
+                                </div>
+                            {% else %}
+                                <div class="badge-result fake-badge d-inline-flex align-items-center gap-2 px-4 py-2 rounded-pill">
+                                    <i class="fas fa-triangle-exclamation fs-4 text-danger"></i>
+                                    <span class="fw-bold font-outfit fs-4">Warning: Misleading / Fake News</span>
+                                </div>
+                            {% endif %}
+                        </div>
+                        <h3 class="fw-bold text-light mb-1">{{ result.label }}</h3>
+                        <p class="text-muted small">Confidence score based on machine learning probability & NLP signal indicators</p>
+                    </div>
+
+                    <!-- Metrics Grid -->
+                    <div class="row g-4 mb-4">
+                        <!-- Gauge Card -->
+                        <div class="col-md-6">
+                            <div class="metric-card p-4 rounded-4 text-center h-100">
+                                <h6 class="text-uppercase tracking-wider text-muted font-outfit fw-bold mb-3">Credibility Confidence</h6>
+                                <div class="gauge-wrapper mx-auto mb-2 position-relative" style="width: 140px; height: 140px;">
+                                    <svg viewBox="0 0 36 36" class="circular-chart {{ 'green' if result.is_real else 'red' }}">
+                                        <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                                        <path class="circle" stroke-dasharray="{{ result.confidence }}, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                                    </svg>
+                                    <div class="gauge-center position-absolute top-50 start-50 translate-middle">
+                                        <span class="fs-3 fw-bold font-outfit">{{ result.confidence }}%</span>
                                     </div>
+                                </div>
+                                <span class="badge bg-{{ result.class }}-subtle text-{{ result.class }} px-3 py-1 rounded-pill fw-semibold">
+                                    {{ 'High Authenticity' if result.confidence >= 75 else 'Moderate Certainty' if result.confidence >= 55 else 'Low Certainty' }}
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Breakdown Meters -->
+                        <div class="col-md-6">
+                            <div class="metric-card p-4 rounded-4 h-100 d-flex flex-column justify-content-center">
+                                <h6 class="text-uppercase tracking-wider text-muted font-outfit fw-bold mb-3">Linguistic Breakdown</h6>
+                                
+                                <!-- Credibility Meter -->
+                                <div class="mb-3">
+                                    <div class="d-flex justify-content-between small mb-1">
+                                        <span class="text-light"><i class="fas fa-landmark me-1 text-success"></i> Credibility Index</span>
+                                        <span class="fw-bold text-success">{{ result.credibility_score }}%</span>
+                                    </div>
+                                    <div class="progress custom-progress" style="height: 10px;">
+                                        <div class="progress-bar bg-success" style="width: {{ result.credibility_score }}%"></div>
+                                    </div>
+                                </div>
+
+                                <!-- Sensationalism Meter -->
+                                <div class="mb-3">
+                                    <div class="d-flex justify-content-between small mb-1">
+                                        <span class="text-light"><i class="fas fa-fire me-1 text-warning"></i> Sensationalism Level</span>
+                                        <span class="fw-bold text-warning">{{ result.sensationalism_score }}%</span>
+                                    </div>
+                                    <div class="progress custom-progress" style="height: 10px;">
+                                        <div class="progress-bar bg-warning" style="width: {{ result.sensationalism_score }}%"></div>
+                                    </div>
+                                </div>
+
+                                <!-- Quick Stats -->
+                                <div class="d-flex justify-content-around text-muted small pt-2 border-top border-secondary-subtle">
+                                    <span><i class="fas fa-file-lines me-1"></i> {{ result.word_count }} words</span>
+                                    <span><i class="fas fa-font me-1"></i> {{ result.caps_ratio }}% ALL-CAPS</span>
                                 </div>
                             </div>
                         </div>
-                        
-                        <!-- Analysis Details -->
-                        <div class="analysis-details">
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <div class="detail-item">
-                                        <i class="fas fa-{{ 'shield-alt text-success' if result.is_real else 'exclamation-triangle text-warning' }} me-2"></i>
-                                        <span class="fw-semibold">Classification:</span>
-                                        <span class="ms-1">{{ 'Authentic News' if result.is_real else 'Potentially Fake' }}</span>
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="detail-item">
-                                        <i class="fas fa-chart-line me-2 text-info"></i>
-                                        <span class="fw-semibold">Reliability:</span>
-                                        <span class="ms-1">
-                                            {% if result.confidence >= 80 %}High
-                                            {% elif result.confidence >= 60 %}Medium
-                                            {% else %}Low
-                                            {% endif %}
-                                        </span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <!-- Disclaimer -->
-                        <div class="alert alert-info mt-4 mb-0">
-                            <i class="fas fa-info-circle me-2"></i>
-                            <small>
-                                <strong>Disclaimer:</strong> This tool provides automated analysis based on machine learning patterns. 
-                                Always cross-reference with multiple reliable sources for important news verification.
-                            </small>
-                        </div>
+                    </div>
+
+                    <!-- Detected Signal Chips -->
+                    <div class="signals-section mb-4 p-4 rounded-4 bg-dark-subtle">
+                        <h6 class="font-outfit fw-bold text-uppercase text-muted tracking-wider mb-3">
+                            <i class="fas fa-magnifying-glass-chart text-info me-2"></i>Detected Key Signals & Patterns
+                        </h6>
+                        <ul class="list-unstyled mb-0">
+                            {% for signal in result.signals %}
+                                <li class="d-flex align-items-center gap-2 mb-2">
+                                    <i class="fas fa-check-double text-primary fs-6"></i>
+                                    <span class="text-light">{{ signal }}</span>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+
+                    <!-- Footer Action Buttons -->
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 pt-2">
+                        <small class="text-muted">
+                            <i class="fas fa-triangle-exclamation me-1 text-warning"></i> Machine learning outputs are probabilistic. Cross-verify critical news with primary sources.
+                        </small>
+                        <button type="button" class="btn btn-outline-light btn-sm rounded-pill" onclick="copyResult()">
+                            <i class="fas fa-copy me-1"></i> Copy Analysis
+                        </button>
                     </div>
                 </div>
                 {% endif %}
 
-                <!-- How it Works Section -->
-                <div class="card mt-5 mb-4">
-                    <div class="card-header">
-                        <h4 class="card-title mb-0">
-                            <i class="fas fa-cogs me-2"></i>How It Works
-                        </h4>
+                <!-- Features / How it works -->
+                <div class="row g-4 mt-2">
+                    <div class="col-md-4">
+                        <div class="glass-card feature-card p-4 text-center h-100">
+                            <div class="feature-icon mb-3">
+                                <i class="fas fa-spell-check text-primary fs-2"></i>
+                            </div>
+                            <h5 class="font-outfit fw-bold text-light">1. NLP Processing</h5>
+                            <p class="text-muted small mb-0">Normalizes text, strips noise, extracts unigram/bigram n-grams, and calculates stop-word frequencies.</p>
+                        </div>
                     </div>
-                    <div class="card-body">
-                        <div class="row">
-                            <div class="col-md-4 mb-3">
-                                <div class="text-center">
-                                    <i class="fas fa-text-width text-primary fs-2 mb-3"></i>
-                                    <h6 class="fw-semibold">Text Processing</h6>
-                                    <p class="text-muted small">Advanced NLP preprocessing including tokenization, stop word removal, and text normalization.</p>
-                                </div>
+                    <div class="col-md-4">
+                        <div class="glass-card feature-card p-4 text-center h-100">
+                            <div class="feature-icon mb-3">
+                                <i class="fas fa-network-wired text-info fs-2"></i>
                             </div>
-                            <div class="col-md-4 mb-3">
-                                <div class="text-center">
-                                    <i class="fas fa-vector-square text-primary fs-2 mb-3"></i>
-                                    <h6 class="fw-semibold">Feature Extraction</h6>
-                                    <p class="text-muted small">TF-IDF vectorization to convert text into numerical features for machine learning analysis.</p>
-                                </div>
+                            <h5 class="font-outfit fw-bold text-light">2. TF-IDF Vectors</h5>
+                            <p class="text-muted small mb-0">Converts textual claims into high-dimensional numerical term matrices for pattern detection.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="glass-card feature-card p-4 text-center h-100">
+                            <div class="feature-icon mb-3">
+                                <i class="fas fa-brain text-accent fs-2"></i>
                             </div>
-                            <div class="col-md-4 mb-3">
-                                <div class="text-center">
-                                    <i class="fas fa-brain text-primary fs-2 mb-3"></i>
-                                    <h6 class="fw-semibold">ML Classification</h6>
-                                    <p class="text-muted small">PassiveAggressiveClassifier trained on real news datasets to distinguish authentic from fake news.</p>
-                                </div>
-                            </div>
+                            <h5 class="font-outfit fw-bold text-light">3. Calibrated ML</h5>
+                            <p class="text-muted small mb-0">Evaluates statistical probabilities using balanced Logistic Regression & linguistic heuristic markers.</p>
                         </div>
                     </div>
                 </div>
+
             </div>
         </div>
 
         <!-- Footer -->
-        <footer class="text-center py-4 mt-5">
-            <div class="text-muted">
-                <p class="mb-2">
-                    <i class="fas fa-code me-2"></i>Built with Flask, scikit-learn, and Bootstrap
-                </p>
-                <small>
-                    <i class="fas fa-exclamation-triangle me-1"></i>
-                    For educational and demonstration purposes. Always verify news through multiple trusted sources.
-                </small>
-            </div>
+        <footer class="text-center py-4 mt-5 text-muted small border-top border-secondary-subtle">
+            <p class="mb-1">TruthGuard AI &bull; Fake News Detection System &bull; Pair Programmed with Antigravity AI</p>
         </footer>
     </div>
 
     <!-- Bootstrap JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    
-    <!-- Custom JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom JS -->
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            const form = document.getElementById('newsForm');
-            const analyzeBtn = document.getElementById('analyzeBtn');
-            const btnText = analyzeBtn.querySelector('.btn-text');
-            const spinner = analyzeBtn.querySelector('.spinner-border');
+        const PRESETS = {
+            nasa: `NASA James Webb Space Telescope Discovers Water Vapor on Distant Exoplanet. Astronomers analyzing spectroscopic data from NASA's James Webb Space Telescope have confirmed the presence of atmospheric water vapor on a giant gas exoplanet located 350 light-years from Earth. According to the study published in Nature Astronomy, researchers from Johns Hopkins University observed clear spectral absorption features during planetary transit.`,
+            
+            herb: `MIRACLE BACKYARD HERB CURES ALL DISEASES OVERNIGHT DOCTORS DON'T WANT YOU TO KNOW! A grandmother in Ohio discovered a secret backyard weed that instantly melts fat overnight and cures incurable illnesses in 24 hours! Big Pharma and doctors hate this woman because her simple tea renders hospital treatments useless. Click here before video gets banned!`,
+            
+            fed: `Federal Reserve Maintains Benchmark Interest Rates Following Inflation Data. The Federal Reserve Open Market Committee announced today that it will hold its benchmark federal funds rate target range steady. In an official press statement, officials stated that recent economic indicators show moderate growth in employment while inflation metrics continue to move toward the two percent target.`,
+            
+            aliens: `BREAKING: ALIENS LAND IN TIMES SQUARE AND DEMAND TOTAL WORLD SURRENDER! In an unprecedented event that shocked onlookers, massive alien spacecraft hovered directly over New York City today. Extraterrestrial entities emerged and demanded total control over human financial systems. Scientists were baffled as aliens transformed buildings using secret mind rays!`
+        };
+
+        function loadPreset(key) {
             const textarea = document.getElementById('news_text');
-            
-            // Form submission handling
-            form.addEventListener('submit', function(e) {
-                const text = textarea.value.trim();
-                
-                if (text.length < 10) {
-                    e.preventDefault();
-                    alert('Please enter at least 10 characters of text to analyze.');
-                    textarea.focus();
-                    return;
-                }
-                
-                // Show loading state
-                analyzeBtn.disabled = true;
-                btnText.textContent = 'Analyzing...';
-                spinner.classList.remove('d-none');
-            });
-            
-            // Character counter
-            textarea.addEventListener('input', function() {
-                const maxLength = 10000;
-                const currentLength = this.value.length;
-                const remaining = maxLength - currentLength;
-                
-                // Update form text
-                const formText = this.parentNode.querySelector('.form-text small');
-                if (remaining < 100) {
-                    formText.innerHTML = `<i class="fas fa-exclamation-triangle me-1 text-warning"></i>Characters remaining: ${remaining}`;
-                } else {
-                    formText.innerHTML = `<i class="fas fa-info-circle me-1"></i>Enter at least 10 characters. Maximum 10,000 characters allowed.`;
-                }
-            });
-            
-            // Auto-resize textarea
-            textarea.addEventListener('input', function() {
-                this.style.height = 'auto';
-                this.style.height = Math.min(this.scrollHeight, 300) + 'px';
-            });
-            
-            // Focus on textarea when page loads
-            textarea.focus();
-        });
-        
-        // Fade in animation for results
-        const resultCard = document.querySelector('.result-card');
-        if (resultCard) {
-            resultCard.style.opacity = '0';
-            resultCard.style.transform = 'translateY(20px)';
-            
-            setTimeout(() => {
-                resultCard.style.transition = 'all 0.5s ease-in-out';
-                resultCard.style.opacity = '1';
-                resultCard.style.transform = 'translateY(0)';
-            }, 100);
+            if (PRESETS[key]) {
+                textarea.value = PRESETS[key];
+                updateCounters();
+                textarea.focus();
+                textarea.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
         }
+
+        function clearText() {
+            const textarea = document.getElementById('news_text');
+            textarea.value = '';
+            updateCounters();
+            textarea.focus();
+        }
+
+        function updateCounters() {
+            const textarea = document.getElementById('news_text');
+            const counter = document.getElementById('charCounter');
+            const text = textarea.value.trim();
+            const words = text ? text.split(/\s+/).length : 0;
+            const chars = textarea.value.length;
+            counter.innerHTML = `<i class="fas fa-align-left me-1"></i> ${words} words / ${chars} characters`;
+        }
+
+        function copyResult() {
+            const resultCard = id('resultSection');
+            if (resultCard) {
+                const text = resultCard.innerText;
+                navigator.clipboard.writeText(text).then(() => {
+                    alert('Analysis report copied to clipboard!');
+                });
+            }
+        }
+
+        function id(name) { return document.getElementById(name); }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const textarea = id('news_text');
+            const form = id('newsForm');
+            const analyzeBtn = id('analyzeBtn');
+
+            textarea.addEventListener('input', updateCounters);
+            updateCounters();
+
+            form.addEventListener('submit', function() {
+                analyzeBtn.disabled = true;
+                const spinner = analyzeBtn.querySelector('.spinner-border');
+                if (spinner) spinner.classList.remove('d-none');
+            });
+
+            // Smooth scroll to result if present
+            const resultSection = id('resultSection');
+            if (resultSection) {
+                resultSection.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        });
     </script>
 </body>
 </html>
